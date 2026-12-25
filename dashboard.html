@@ -1,0 +1,331 @@
+
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-logo">F</div>
+      <div>
+        <h2>FinGuard<span> AI</span></h2>
+        <p>INTELLIGENT FRAUD DETECTION</p>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="section-label">MAIN MENU</p>
+
+      @for (item of navItems; track item.name) {
+        <button
+          class="nav-item"
+          [class.active]="activeNav === item.name"
+          (click)="setActiveNav(item.name)">
+
+          <span class="nav-icon">{{ item.icon }}</span>
+          <span>{{ item.name }}</span>
+
+          @if (item.name === 'Fraud Alerts') {
+            <span class="nav-count">12</span>
+          }
+        </button>
+      }
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="system-status">
+        <span class="status-dot"></span>
+        <div>
+          <strong>System Operational</strong>
+          <small>All services running</small>
+        </div>
+      </div>
+
+      <div class="profile">
+        <div class="avatar">{{ userInitials }}</div>
+        <div>
+          <strong>{{ userName }}</strong>
+          <small>{{ userRole }}</small>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div>
+        <div class="breadcrumb">FinGuard AI / {{ activeNav }}</div>
+        <h1>{{ activeNav }}</h1>
+        <p>Monitor and analyze financial transaction activity.</p>
+      </div>
+
+      <div class="topbar-right">
+
+        <div class="live-indicator">
+          <span class="status-dot"></span>
+          Monitoring active
+        </div>
+
+        <div class="top-avatar">{{ userInitials }}</div>
+
+        <button class="logout-button" (click)="logout()">
+          <span>↪</span>
+          Logout
+        </button>
+
+      </div>
+    </header>
+
+    <!-- DASHBOARD BODY -->
+    <section class="dashboard-body">
+
+      @if (loading) {
+        <div class="api-message">
+          Loading live dashboard data...
+        </div>
+      }
+
+      @if (errorMessage) {
+        <div class="api-error">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <div class="welcome-row">
+        <div>
+          <h2>Fraud Monitoring Overview</h2>
+          <p>Here's an overview of your fraud detection system.</p>
+        </div>
+
+        <span class="sample-tag">DEMO DATA</span>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="stats-grid">
+
+        @for (stat of stats; track stat.title) {
+          <div class="stat-card">
+
+            <div class="stat-top">
+              <span>{{ stat.title }}</span>
+              <div class="stat-icon" [class]="stat.color">
+                {{ stat.icon }}
+              </div>
+            </div>
+
+            <h2>{{ stat.value }}</h2>
+            <p>{{ stat.change }}</p>
+
+          </div>
+        }
+
+      </div>
+
+      <!-- CHARTS -->
+      <div class="charts-grid">
+
+        <div class="panel activity-panel">
+
+          <div class="panel-header">
+            <div>
+              <h3>Transaction Activity</h3>
+              <p>Illustrative transaction volume</p>
+            </div>
+            <span class="chart-period">Last 7 days</span>
+          </div>
+
+          <div class="chart-area">
+            <div class="chart-y-labels">
+              <span>800</span>
+              <span>600</span>
+              <span>400</span>
+              <span>200</span>
+              <span>0</span>
+            </div>
+
+            <div class="chart-visual">
+              <div class="chart-grid-lines">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <svg viewBox="0 0 600 210"
+                   preserveAspectRatio="none"
+                   class="activity-svg">
+
+                <defs>
+                  <linearGradient id="areaGradient"
+                                  x1="0" y1="0"
+                                  x2="0" y2="1">
+                    <stop offset="0%"
+                          stop-color="#3978ef"
+                          stop-opacity="0.22"/>
+                    <stop offset="100%"
+                          stop-color="#3978ef"
+                          stop-opacity="0.01"/>
+                  </linearGradient>
+                </defs>
+
+                <path
+                  d="M0 150 L85 120 L170 138 L255 75 L340 98 L425 45 L510 65 L600 20 L600 210 L0 210 Z"
+                  fill="url(#areaGradient)"/>
+
+                <path
+                  d="M0 150 L85 120 L170 138 L255 75 L340 98 L425 45 L510 65 L600 20"
+                  fill="none"
+                  stroke="#3978ef"
+                  stroke-width="3"
+                  vector-effect="non-scaling-stroke"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+
+              </svg>
+
+              <div class="chart-x-labels">
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+                <span>Sun</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="panel risk-panel">
+
+          <div class="panel-header">
+            <div>
+              <h3>Risk Distribution</h3>
+              <p>Dataset class distribution</p>
+            </div>
+          </div>
+
+          <div class="risk-summary">
+            <h2>284,807</h2>
+            <span>Total records</span>
+          </div>
+
+          <div class="risk-item">
+            <div class="risk-label">
+              <span><i class="risk-dot low-dot"></i> Legitimate</span>
+              <strong>99.83%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill low-fill"
+                   style="width: 99.83%"></div>
+            </div>
+          </div>
+
+          <div class="risk-item">
+            <div class="risk-label">
+              <span><i class="risk-dot high-dot"></i> Fraud</span>
+              <strong>0.17%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill high-fill"
+                   style="width: 0.17%"></div>
+            </div>
+          </div>
+
+          <div class="risk-footer">
+            <span>Legitimate: 284,315</span>
+            <span>Fraud: 492</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- TRANSACTIONS TABLE -->
+      <div class="panel transactions-panel">
+
+        <div class="panel-header">
+          <div>
+            <h3>Recent Transactions</h3>
+            <p>Latest transactions retrieved from PostgreSQL</p>
+          </div>
+
+          <button class="view-all">View all →</button>
+        </div>
+
+        <div class="table-wrapper">
+
+          <table>
+            <thead>
+              <tr>
+                <th>TRANSACTION</th>
+                <th>REFERENCE ID</th>
+                <th>AMOUNT</th>
+                <th>FRAUD SCORE</th>
+                <th>RISK LEVEL</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (transaction of transactions; track transaction.id) {
+                <tr>
+
+                  <td>
+                    <div class="transaction-name">
+                      <div class="transaction-avatar">
+                        {{ transaction.initials }}
+                      </div>
+                      <div>
+                        <strong>{{ transaction.name }}</strong>
+                        <small>{{ transaction.category }}</small>
+                      </div>
+                    </div>
+                  </td>
+
+                  <td class="reference-id">
+                    {{ transaction.id }}
+                  </td>
+
+                  <td class="amount">
+                    {{ transaction.amount }}
+                  </td>
+
+                  <td>{{ transaction.score }}</td>
+
+                  <td>
+                    <span class="risk-badge"
+                          [class.high]="transaction.status === 'HIGH'"
+                          [class.low]="transaction.status === 'LOW'">
+                      {{ transaction.status }}
+                    </span>
+                  </td>
+
+                </tr>
+              }
+            </tbody>
+          </table>
+
+        </div>
+
+        <div class="demo-disclaimer">
+          Demonstration interface — sample transaction records.
+          Live API integration is the next stage.
+        </div>
+
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 FinGuard AI</span>
+      <span>Intelligent Financial Fraud Detection System</span>
+    </footer>
+
+  </main>
+
+</div>

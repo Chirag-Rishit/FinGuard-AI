@@ -1,0 +1,224 @@
+
+<div class="login-page">
+
+  <!-- LEFT BRANDING PANEL -->
+  <section class="branding-panel">
+
+    <div class="brand">
+
+      <div class="brand-logo">F</div>
+
+      <div class="brand-text">
+        <h1>FinGuard<span> AI</span></h1>
+        <p>INTELLIGENT FRAUD DETECTION</p>
+      </div>
+
+    </div>
+
+    <div class="branding-content">
+
+      <span class="eyebrow">
+        FINANCIAL SECURITY INTELLIGENCE
+      </span>
+
+      <h2>
+        Protecting transactions.
+        <span>Building trust.</span>
+      </h2>
+
+      <p>
+        An intelligent fraud monitoring platform designed
+        to identify suspicious financial activity, assess
+        transaction risk and support smarter decisions.
+      </p>
+
+      <div class="feature-list">
+
+        <div class="feature">
+          <span class="feature-icon">✓</span>
+          <div>
+            <strong>Intelligent Detection</strong>
+            <small>Machine learning powered risk analysis</small>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span class="feature-icon">◈</span>
+          <div>
+            <strong>Real-Time Monitoring</strong>
+            <small>Monitor transaction activity and alerts</small>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span class="feature-icon">⌑</span>
+          <div>
+            <strong>Secure Access</strong>
+            <small>Role-based authenticated access</small>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="branding-footer">
+      © 2026 FinGuard AI. All rights reserved.
+    </div>
+
+  </section>
+
+
+  <!-- RIGHT LOGIN PANEL -->
+  <section class="login-panel">
+
+    <div class="login-container">
+
+      <div class="mobile-brand">
+        <div class="brand-logo">F</div>
+        <h2>FinGuard<span> AI</span></h2>
+      </div>
+
+      <div class="login-heading">
+
+        <span class="welcome-label">WELCOME BACK</span>
+
+        <h2>Sign in to your account</h2>
+
+        <p>
+          Enter your credentials to access your fraud
+          monitoring dashboard.
+        </p>
+
+      </div>
+
+
+      <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+
+        <!-- EMAIL -->
+        <div class="form-group">
+
+          <label for="email">Email Address</label>
+
+          <div class="input-wrapper">
+
+            <span class="input-icon">✉</span>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              [(ngModel)]="email"
+              placeholder="Enter your email address"
+              autocomplete="username"
+              required
+              email
+              #emailInput="ngModel"
+            />
+
+          </div>
+
+          @if (emailInput.invalid && emailInput.touched) {
+            <small class="field-error">
+              Please enter a valid email address.
+            </small>
+          }
+
+        </div>
+
+
+        <!-- PASSWORD -->
+        <div class="form-group">
+
+          <div class="password-label">
+            <label for="password">Password</label>
+          </div>
+
+          <div class="input-wrapper">
+
+            <span class="input-icon">⌑</span>
+
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              name="password"
+              [(ngModel)]="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+              #passwordInput="ngModel"
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+
+              {{ showPassword ? 'Hide' : 'Show' }}
+
+            </button>
+
+          </div>
+
+          @if (passwordInput.invalid && passwordInput.touched) {
+            <small class="field-error">
+              Password is required.
+            </small>
+          }
+
+        </div>
+
+
+        <!-- ERROR MESSAGE -->
+        @if (errorMessage) {
+
+          <div class="error-message">
+            <span>!</span>
+            {{ errorMessage }}
+          </div>
+
+        }
+
+
+        <!-- LOGIN BUTTON -->
+        <button
+          type="submit"
+          class="login-button"
+          [disabled]="loading || loginForm.invalid">
+
+          @if (loading) {
+            <span class="spinner"></span>
+            Authenticating...
+          }
+          @else {
+            Sign In
+            <span class="button-arrow">→</span>
+          }
+
+        </button>
+
+      </form>
+
+
+      <div class="security-note">
+
+        <span class="security-icon">♢</span>
+
+        <p>
+          Secure access protected by FinGuard AI
+          authentication services.
+        </p>
+
+      </div>
+
+
+      <div class="login-footer">
+        FinGuard AI · Intelligent Financial Fraud Detection
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
